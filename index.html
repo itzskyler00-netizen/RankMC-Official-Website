@@ -2,507 +2,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
-  <title>RankMC — Make Your Name Remember</title>
-  <meta name="description" content="The official RankMC competitive Minecraft PvP platform. Build your reputation and prove your skill.">
-
-  <style>
-    :root {
-      --bg: #09090d;
-      --panel: #111117;
-      --purple: #9855ff;
-      --purple-light: #b78aff;
-      --white: #f7f5fb;
-      --muted: #9994a5;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
-    header {
-      height: 82px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9,9,13,.94);
-      backdrop-filter: blur(14px);
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -1.5px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--purple);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    nav a {
-      color: #c4bfce;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    nav a:hover {
-      color: var(--purple-light);
-    }
-
-    .discord {
-      padding: 10px 17px;
-      background: var(--purple);
-      color: white;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: .2s;
-    }
-
-    .discord:hover, .primary:hover {
-      background: #8240ed;
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      background: rgba(132,64,255,.12);
-      filter: blur(120px);
-      border-radius: 50%;
-      right: -130px;
-      top: 50px;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 800px;
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      color: var(--purple-light);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-size: clamp(45px, 7vw, 82px);
-      line-height: 1.04;
-      letter-spacing: -4px;
-      font-weight: 900;
-      max-width: 850px;
-    }
-
-    h1 span {
-      color: var(--purple);
-    }
-
-    .intro {
-      color: var(--muted);
-      max-width: 590px;
-      margin-top: 25px;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .btn {
-      padding: 14px 22px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 800;
-      transition: .2s;
-      display: inline-block;
-    }
-
-    .primary {
-      background: var(--purple);
-      color: white;
-    }
-
-    .secondary {
-      border: 1px solid var(--border);
-      background: #15141c;
-    }
-
-    .secondary:hover {
-      border-color: var(--purple);
-      color: var(--purple-light);
-    }
-
-    section {
-      padding: 85px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-label {
-      color: var(--purple-light);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      letter-spacing: -1.5px;
-      line-height: 1.2;
-    }
-
-    .section-description {
-      color: var(--muted);
-      margin-top: 12px;
-      max-width: 600px;
-    }
-
-    .join-box {
-      margin-top: 35px;
-      background: linear-gradient(120deg, #191126, #111117);
-      border: 1px solid rgba(152,85,255,.28);
-      padding: 32px;
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .join-box h3 {
-      font-size: 23px;
-    }
-
-    .join-box p {
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .ip {
-      background: #09090d;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 14px 20px;
-      color: var(--purple-light);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 35px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 28px;
-      transition: .2s;
-    }
-
-    .card:hover {
-      border-color: rgba(152,85,255,.5);
-      transform: translateY(-3px);
-    }
-
-    .card h3 {
-      font-size: 20px;
-    }
-
-    .card p {
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .coming {
-      display: inline-block;
-      margin-top: 20px;
-      color: var(--purple-light);
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 900;
-    }
-
-    .about {
-      background: #0c0b12;
-    }
-
-    .about-text {
-      color: var(--muted);
-      max-width: 700px;
-      margin-top: 18px;
-      font-size: 16px;
-      line-height: 1.9;
-    }
-
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .footer-content p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 850px) {
-      nav {
-        display: none;
-      }
-      .hero {
-        min-height: 570px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        letter-spacing: -2px;
-      }
-      .join-box {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 24px;
-      }
-      .cards {
-        grid-template-columns: 1fr;
-      }
-      .ip {
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      section {
-        padding: 65px 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>RankMC — Make Your Name Remember</title>
+<style>
+:root {
+  --bg:#09090d;
+  --panel:#121119;
+  --purple:#9855ff;
+  --light:#bd94ff;
+  --white:#f7f5fb;
+  --muted:#9994a5;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{height:82px;border-bottom:1px solid var(--border);background:rgba(9,9,13,.96);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.navbar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1.5px;white-space:nowrap}
+.logo span{color:var(--purple)}
+nav{display:flex;align-items:center;gap:23px}
+nav a{font-size:12px;font-weight:800;color:#c4bfce;transition:.2s}
+nav a:hover,nav a.active{color:var(--light)}
+.discord{background:var(--purple);padding:10px 17px;border-radius:7px;font-size:12px;font-weight:900;white-space:nowrap;transition:.2s}
+.discord:hover,.primary:hover{background:#8040e9;transform:translateY(-2px)}
+.hero{min-height:650px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:500px;height:500px;background:rgba(132,64,255,.13);filter:blur(120px);border-radius:50%;right:-100px;top:50px;pointer-events:none}
+.hero-content{position:relative;max-width:820px;padding:100px 0}
+.eyebrow,.section-label{color:var(--light);font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:20px}
+h1{font-size:clamp(45px,7vw,82px);line-height:1.05;letter-spacing:-4px;font-weight:900}
+h1 span{color:var(--purple)}
+.intro{color:var(--muted);max-width:600px;margin-top:24px;font-size:17px;line-height:1.8}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{padding:14px 22px;border-radius:7px;font-size:12px;font-weight:900;display:inline-block;transition:.2s}
+.primary{background:var(--purple)}
+.secondary{background:#15141c;border:1px solid var(--border)}
+.secondary:hover{border-color:var(--purple);color:var(--light)}
+section{padding:85px 0;border-top:1px solid var(--border)}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;line-height:1.2}
+.description{color:var(--muted);margin-top:12px;max-width:620px}
+.join-box{margin-top:35px;background:linear-gradient(120deg,#191126,#111117);border:1px solid rgba(152,85,255,.28);padding:32px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.join-box h3{font-size:23px}
+.join-box p{color:var(--muted);margin-top:5px}
+.ip{background:#09090d;border:1px solid var(--border);border-radius:7px;padding:14px 20px;color:var(--light);font-weight:900;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px;transition:.2s}
+.card:hover{border-color:rgba(152,85,255,.5);transform:translateY(-3px)}
+.card h3{font-size:20px}
+.card p{color:var(--muted);margin-top:8px}
+.coming{display:inline-block;margin-top:20px;color:var(--light);font-size:11px;letter-spacing:2px;font-weight:900}
+footer{padding:30px 0;border-top:1px solid var(--border)}
+.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-content p{color:var(--muted);font-size:12px}
+@media(max-width:950px){nav{gap:12px}nav a{font-size:10px}}
+@media(max-width:760px){header{height:auto;min-height:75px}.navbar{flex-wrap:wrap;padding:15px 0}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}nav a{white-space:nowrap;font-size:11px}.hero{min-height:560px}h1{letter-spacing:-2px}}
+@media(max-width:600px){.join-box{align-items:flex-start;flex-direction:column;padding:24px}.cards{grid-template-columns:1fr}section{padding:65px 0}.ip{white-space:normal;overflow-wrap:anywhere}}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="container navbar">
-      <a class="logo" href="#home">RANK<span>MC</span></a>
 
-      <nav>
-        <a href="#home">HOME</a>
-        <a href="#tier-list">TIER LIST</a>
-        <a href="#rankings">RANKINGS</a>
-        <a href="#features">FEATURES</a>
-        <a href="#community">COMMUNITY</a>
-        <a href="#about">ABOUT US</a>
-      </nav>
+<header>
+<div class="container navbar">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<nav>
+<a class="active" href="index.html">HOME</a>
+<a href="tier-list.html">TIER LIST</a>
+<a href="rankings.html">RANKINGS</a>
+<a href="features.html">FEATURES</a>
+<a href="community.html">COMMUNITY</a>
+<a href="about.html">ABOUT US</a>
+</nav>
+<a class="discord" href="community.html">DISCORD</a>
+</div>
+</header>
 
-      <a class="discord" href="#community">DISCORD</a>
-    </div>
-  </header>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">RANKMC NETWORK</div>
+<h1>MAKE YOUR NAME <span>REMEMBER.</span></h1>
+<p class="intro">A competitive Minecraft PvP platform where players earn recognition, build their reputation and prove their skill.</p>
+<div class="actions">
+<a class="btn primary" href="tier-list.html">EXPLORE TIER LIST</a>
+<a class="btn secondary" href="rankings.html">VIEW RANKINGS</a>
+</div>
+</div>
+</div>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">RANKMC NETWORK</div>
+<section id="join">
+<div class="container">
+<div class="section-label">START YOUR JOURNEY</div>
+<h2>HOW TO JOIN</h2>
+<p class="description">Ready to enter RankMC? Get the Minecraft server details here.</p>
+<div class="join-box">
+<div>
+<h3>Join the RankMC Network</h3>
+<p>Official server details will be announced before launch.</p>
+</div>
+<div class="ip">SERVER IP COMING SOON</div>
+</div>
+</div>
+</section>
 
-          <h1>MAKE YOUR NAME <span>REMEMBER.</span></h1>
+<section>
+<div class="container">
+<div class="section-label">COMING TO RANKMC</div>
+<h2>MORE TO EXPLORE</h2>
+<div class="cards">
+<div class="card">
+<h3>Store</h3>
+<p>Something is coming. We're working on something exciting. Stay tuned and wait until you see it.</p>
+<span class="coming">COMING SOON</span>
+</div>
+<div class="card">
+<h3>Server List</h3>
+<p>Something is coming. We're working on something exciting. Stay tuned and wait until you see it.</p>
+<span class="coming">COMING SOON</span>
+</div>
+</div>
+</div>
+</section>
+</main>
 
-          <p class="intro">
-            A competitive Minecraft PvP platform where players earn
-            recognition, build their reputation and prove their skill.
-          </p>
+<footer>
+<div class="container footer-content">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<p>© 2027 RankMC. All rights reserved.</p>
+<p>MAKE YOUR NAME REMEMBER.</p>
+</div>
+</footer>
 
-          <div class="actions">
-            <a class="btn primary" href="#tier-list">EXPLORE TIER LIST</a>
-            <a class="btn secondary" href="#rankings">VIEW RANKINGS</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="join">
-      <div class="container">
-        <div class="section-label">START YOUR JOURNEY</div>
-        <h2>HOW TO JOIN</h2>
-        <p class="section-description">
-          Ready to enter RankMC? Get the Minecraft server details here.
-        </p>
-
-        <div class="join-box">
-          <div>
-            <h3>Join the RankMC Network</h3>
-            <p>Official server address will be announced before launch.</p>
-          </div>
-          <div class="ip">SERVER IP COMING SOON</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tier-list">
-      <div class="container">
-        <div class="section-label">PROVE YOUR SKILL</div>
-        <h2>COMPETITIVE TIER LIST</h2>
-        <p class="section-description">
-          Discover players, explore kit rankings and see who stands at the top.
-        </p>
-        <div class="actions">
-          <span class="btn secondary">TIER LIST — COMING SOON</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="rankings">
-      <div class="container">
-        <div class="section-label">THE LEADERBOARDS</div>
-        <h2>RANKINGS</h2>
-        <p class="section-description">
-          Track wins, streaks, playtime, tokens and competitive tiers.
-        </p>
-        <div class="actions">
-          <span class="btn secondary">RANKINGS — COMING SOON</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-label">BUILT FOR COMPETITION</div>
-        <h2>THE RANKMC EXPERIENCE</h2>
-        <p class="section-description">
-          A competitive environment focused on skill, progression and recognition.
-        </p>
-
-        <div class="cards">
-          <div class="card">
-            <h3>Competitive Rankings</h3>
-            <p>Build your reputation through kit-based competitive rankings.</p>
-          </div>
-          <div class="card">
-            <h3>Player Progression</h3>
-            <p>Follow your journey as you improve and climb the tiers.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="community">
-      <div class="container">
-        <div class="section-label">BE PART OF IT</div>
-        <h2>RANKMC COMMUNITY</h2>
-        <p class="section-description">
-          Connect with players, follow announcements and be part of the RankMC journey.
-        </p>
-
-        <div class="cards">
-          <div class="card">
-            <h3>Discord Community</h3>
-            <p>Official community invite will be announced before launch.</p>
-            <span class="coming">INVITE COMING SOON</span>
-          </div>
-          <div class="card">
-            <h3>Store</h3>
-            <p>Something is coming. We're working on something exciting. Stay tuned and wait until you see it.</p>
-            <span class="coming">COMING SOON</span>
-          </div>
-          <div class="card">
-            <h3>Server List</h3>
-            <p>Something is coming. We're working on something exciting. Stay tuned and wait until you see it.</p>
-            <span class="coming">COMING SOON</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="container">
-        <div class="section-label">OUR STORY</div>
-        <h2>MORE THAN A RANK.</h2>
-        <p class="about-text">
-          RankMC is built around competitive Minecraft PvP, player recognition
-          and a community where skill matters. Our goal is to create a place
-          where every player can challenge themselves, earn their reputation
-          and make their name remembered.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-content">
-      <a class="logo" href="#home">RANK<span>MC</span></a>
-      <p>© 2027 RankMC. All rights reserved.</p>
-      <p>MAKE YOUR NAME REMEMBER.</p>
-    </div>
-  </footer>
 </body>
 </html>
