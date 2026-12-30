@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rankings | RankMC</title>
+<style>
+:root{--bg:#09090d;--panel:#13121a;--purple:#9855ff;--light:#bd94ff;--white:#f7f5fb;--muted:#9994a5;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{border-bottom:1px solid var(--border);background:#09090df5;position:sticky;top:0;z-index:5}
+.navbar{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--purple)}
+nav{display:flex;gap:22px}
+nav a{font-size:12px;font-weight:800;color:#c4bfce}
+nav a:hover,nav a.active{color:var(--light)}
+.discord{background:var(--purple);padding:10px 16px;border-radius:7px;font-size:12px;font-weight:900}
+.hero{text-align:center;padding:85px 0 45px}
+.label{color:var(--light);font-size:11px;font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(40px,6vw,65px);letter-spacing:-3px;margin-top:12px}
+h1 span{color:var(--purple)}
+.subtitle{color:var(--muted);margin-top:12px}
+main{padding-bottom:90px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0}
+.tabs button{background:var(--panel);border:1px solid var(--border);color:#c9c4d2;padding:13px 23px;border-radius:7px;font-size:12px;font-weight:900;cursor:pointer}
+.tabs button.active,.tabs button:hover{background:var(--purple);border-color:var(--purple);color:white}
+.board{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.board-head{padding:22px 25px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.board-head h2{font-size:22px}
+.status{font-size:10px;color:var(--light);font-weight:900;letter-spacing:1px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1.5px;padding:16px 22px;background:#17151f}
+td{padding:17px 22px;border-top:1px solid var(--border);font-size:13px}
+.position{font-weight:900;color:var(--light)}
+.empty{text-align:center;padding:55px 20px;color:var(--muted)}
+.empty strong{display:block;color:var(--white);font-size:20px;margin-bottom:8px}
+.search-section{margin-top:65px}
+.search-section h2{font-size:28px}
+.search-section p{color:var(--muted);margin-top:7px}
+.search-box{display:flex;gap:10px;margin-top:22px;max-width:650px}
+.search-box input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--border);padding:15px;color:white;border-radius:7px;outline:none}
+.search-box input:focus{border-color:var(--purple)}
+.search-box button{background:var(--purple);color:white;border:0;padding:0 22px;border-radius:7px;font-weight:900;cursor:pointer}
+.search-result{margin-top:15px;color:var(--light);font-size:13px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){nav{gap:11px}nav a{font-size:10px}}
+@media(max-width:700px){.navbar{flex-wrap:wrap;padding:13px 0}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}.tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}.tabs button{white-space:nowrap}.search-box{flex-direction:column}.search-box button{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="tier-list.html">TIER LIST</a>
+<a class="active" href="rankings.html">RANKINGS</a>
+<a href="features.html">FEATURES</a>
+<a href="community.html">COMMUNITY</a>
+<a href="about.html">ABOUT US</a>
+</nav>
+<a class="discord" href="community.html">DISCORD</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="container">
+<div class="label">RANKMC LEADERBOARDS</div>
+<h1>THE <span>RANKINGS.</span></h1>
+<p class="subtitle">Discover the players making their mark in RankMC.</p>
+</div>
+</div>
+
+<main class="container">
+<div class="tabs" id="tabs">
+<button class="active" data-type="wins">WINS</button>
+<button data-type="streak">STREAK</button>
+<button data-type="playtime">PLAYTIME</button>
+<button data-type="tokens">TOKENS</button>
+<button data-type="tier">TIER</button>
+</div>
+
+<div class="board">
+<div class="board-head">
+<h2 id="boardTitle">Top Wins</h2>
+<span class="status">OFFICIAL LEADERBOARD</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>RANK</th><th>PLAYER</th><th>VALUE</th></tr></thead>
+<tbody id="leaderboard"></tbody>
+</table>
+</div>
+<div class="empty" id="empty">
+<strong>Leaderboard coming soon.</strong>
+Official player statistics will appear here once the RankMC network launches.
+</div>
+</div>
+
+<div class="search-section">
+<h2>FIND A PLAYER</h2>
+<p>Search for a Minecraft username to find their RankMC profile.</p>
+<div class="search-box">
+<input id="playerName" type="text" maxlength="16" placeholder="Enter Minecraft username">
+<button id="searchButton">SEARCH</button>
+</div>
+<div class="search-result" id="searchResult"></div>
+</div>
+</main>
+
+<footer>
+<div class="container footer">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<span>MAKE YOUR NAME REMEMBER.</span>
+<span>© 2027 RankMC</span>
+</div>
+</footer>
+
+<script>
+const names={
+wins:"Top Wins",
+streak:"Top Streaks",
+playtime:"Most Playtime",
+tokens:"Top Tokens",
+tier:"Top Tiers"
+};
+const buttons=document.querySelectorAll(".tabs button");
+const title=document.getElementById("boardTitle");
+const empty=document.getElementById("empty");
+
+buttons.forEach(button=>{
+button.addEventListener("click",()=>{
+buttons.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+title.textContent=names[button.dataset.type];
+empty.querySelector("strong").textContent=names[button.dataset.type]+" coming soon.";
+document.getElementById("leaderboard").innerHTML="";
+empty.style.display="block";
+});
+});
+
+function searchPlayer(){
+const input=document.getElementById("playerName");
+const result=document.getElementById("searchResult");
+const username=input.value.trim();
+if(!username){
+result.textContent="Please enter a Minecraft username.";
+return;
+}
+if(!/^[A-Za-z0-9_]{3,16}$/.test(username)){
+result.textContent="Enter a valid Minecraft username (3–16 letters, numbers or underscores).";
+return;
+}
+result.textContent="No official RankMC player profiles are available yet. Player: "+username;
+}
+document.getElementById("searchButton").addEventListener("click",searchPlayer);
+document.getElementById("playerName").addEventListener("keydown",e=>{
+if(e.key==="Enter")searchPlayer();
+});
+</script>
+</body>
+</html>
