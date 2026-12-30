@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tier List | RankMC</title>
+<style>
+:root{--bg:#09090d;--panel:#13121a;--purple:#9855ff;--light:#bd94ff;--white:#f7f5fb;--muted:#9994a5;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{min-height:80px;border-bottom:1px solid var(--border);background:#09090df5;position:sticky;top:0;z-index:5}
+.navbar{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--purple)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:12px;font-weight:800;color:#c4bfce}
+nav a:hover,nav a.active{color:var(--light)}
+.discord{background:var(--purple);padding:10px 16px;border-radius:7px;font-size:12px;font-weight:900}
+.hero{padding:90px 0 55px;text-align:center}
+.label{color:var(--light);font-size:11px;font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(40px,6vw,65px);letter-spacing:-3px;margin-top:12px}
+h1 span{color:var(--purple)}
+.subtitle{color:var(--muted);margin-top:12px}
+main{padding-bottom:90px}
+.kit-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:35px 0 45px}
+.kit-tabs button{background:var(--panel);border:1px solid var(--border);color:#c9c4d2;padding:12px 17px;border-radius:7px;font-size:11px;font-weight:900;cursor:pointer;transition:.2s}
+.kit-tabs button:hover{border-color:var(--purple);color:white}
+.kit-tabs button.active{background:var(--purple);border-color:var(--purple);color:white}
+.list-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.list-heading h2{font-size:25px}
+.status{font-size:10px;color:var(--light);letter-spacing:1.5px;font-weight:900}
+.tier-list{display:grid;gap:12px}
+.tier-row{display:grid;grid-template-columns:115px 1fr;min-height:85px;background:var(--panel);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.tier-name{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;background:#21172f;color:#d9c2ff}
+.tier-players{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:17px}
+.player{background:#1d1b26;border:1px solid var(--border);padding:9px 13px;border-radius:6px;color:#d6d1df;font-size:13px}
+.player.empty{color:#777181;font-style:italic}
+.empty-state{text-align:center;padding:45px 20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--muted)}
+.empty-state strong{display:block;color:var(--white);font-size:20px;margin-bottom:8px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){nav{gap:11px}nav a{font-size:10px}}
+@media(max-width:700px){.navbar{flex-wrap:wrap;padding:13px 0}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}.kit-tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}.kit-tabs button{white-space:nowrap}.tier-row{grid-template-columns:80px 1fr}.tier-name{font-size:15px}.tier-players{padding:12px}.hero{padding-top:65px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a class="active" href="tier-list.html">TIER LIST</a>
+<a href="rankings.html">RANKINGS</a>
+<a href="features.html">FEATURES</a>
+<a href="community.html">COMMUNITY</a>
+<a href="about.html">ABOUT US</a>
+</nav>
+<a class="discord" href="community.html">DISCORD</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="container">
+<div class="label">RANKMC COMPETITIVE SYSTEM</div>
+<h1>WHO'S THE <span>BEST?</span></h1>
+<p class="subtitle">Explore the competitive tier list.</p>
+</div>
+</div>
+
+<main class="container">
+<div class="kit-tabs" id="kitTabs">
+<button class="active" data-kit="all">ALL KITS</button>
+<button data-kit="sword">SWORD</button>
+<button data-kit="axe">AXE</button>
+<button data-kit="uhc">UHC</button>
+<button data-kit="smp">SMP</button>
+<button data-kit="diamond-smp">DIAMOND SMP</button>
+<button data-kit="cart">CART</button>
+<button data-kit="crystal">CRYSTAL</button>
+<button data-kit="elytra-mace">ELYTRA MACE</button>
+<button data-kit="spear-mace">SPEAR MACE</button>
+</div>
+
+<div class="list-heading">
+<h2 id="listTitle">All Kits</h2>
+<span class="status">OFFICIAL TIER LIST</span>
+</div>
+
+<div id="tierContent">
+<div class="empty-state">
+<strong>Rankings are coming soon.</strong>
+Official player placements will appear here after competitive testing and verification.
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container footer">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<span>MAKE YOUR NAME REMEMBER.</span>
+<span>© 2027 RankMC</span>
+</div>
+</footer>
+
+<script>
+const kits={
+all:"All Kits",
+sword:"Sword",
+axe:"Axe",
+uhc:"UHC",
+smp:"SMP",
+"diamond-smp":"Diamond SMP",
+cart:"Cart",
+crystal:"Crystal",
+"elytra-mace":"Elytra Mace",
+"spear-mace":"Spear Mace"
+};
+
+const tabs=document.querySelectorAll(".kit-tabs button");
+const title=document.getElementById("listTitle");
+const content=document.getElementById("tierContent");
+
+function showKit(kit){
+  tabs.forEach(button=>button.classList.toggle("active",button.dataset.kit===kit));
+  title.textContent=kits[kit];
+  content.innerHTML=`
+    <div class="empty-state">
+      <strong>${kit==="all"?"Overall rankings are coming soon.":kits[kit]+" rankings are coming soon."}</strong>
+      Official RankMC player placements will be displayed here after testing and verification.
+    </div>`;
+}
+
+tabs.forEach(button=>{
+  button.addEventListener("click",()=>showKit(button.dataset.kit));
+});
+</script>
+</body>
+</html>
