@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | RankMC</title>
+<style>
+:root{--bg:#09090d;--panel:#13121a;--purple:#9855ff;--light:#bd94ff;--white:#f7f5fb;--muted:#9994a5;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{border-bottom:1px solid var(--border);background:#09090df5;position:sticky;top:0;z-index:5}
+.navbar{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--purple)}
+nav{display:flex;gap:22px}
+nav a{font-size:12px;font-weight:800;color:#c4bfce}
+nav a:hover,nav a.active{color:var(--light)}
+.discord{background:var(--purple);padding:10px 16px;border-radius:7px;font-size:12px;font-weight:900}
+.hero{text-align:center;padding:105px 0 65px}
+.label{color:var(--light);font-size:11px;font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(43px,7vw,76px);letter-spacing:-4px;margin-top:12px}
+h1 span{color:var(--purple)}
+.subtitle{color:var(--muted);margin-top:14px}
+main{padding-bottom:90px}
+.story{max-width:850px;margin:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:40px}
+.story h2{font-size:26px;margin-bottom:15px}
+.story p{color:var(--muted);margin-top:13px;font-size:15px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.value{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:25px}
+.value h3{color:var(--light);font-size:17px}
+.value p{color:var(--muted);font-size:13px;margin-top:9px}
+.vision{margin-top:35px;text-align:center;padding:42px 25px;background:linear-gradient(120deg,#1b1128,#111117);border:1px solid rgba(152,85,255,.25);border-radius:12px}
+.vision h2{font-size:28px}
+.vision p{color:var(--muted);margin:10px auto 0;max-width:650px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){nav{gap:11px}nav a{font-size:10px}}
+@media(max-width:700px){.navbar{flex-wrap:wrap;padding:13px 0}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}.values{grid-template-columns:1fr}.hero{padding-top:65px}.story{padding:27px}}
+</style>
+</head>
+<body>
+<header>
+<div class="container navbar">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="tier-list.html">TIER LIST</a>
+<a href="rankings.html">RANKINGS</a>
+<a href="features.html">FEATURES</a>
+<a href="community.html">COMMUNITY</a>
+<a class="active" href="about.html">ABOUT US</a>
+</nav>
+<a class="discord" href="community.html">DISCORD</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="container">
+<div class="label">THE STORY BEHIND THE NETWORK</div>
+<h1>MORE THAN <span>A RANK.</span></h1>
+<p class="subtitle">A platform built around competition, recognition and community.</p>
+</div>
+</div>
+
+<main class="container">
+<section class="story">
+<h2>What is RankMC?</h2>
+<p>
+RankMC is a Minecraft PvP network and competitive ranking platform
+created to give players a place to challenge themselves, develop
+their skills and earn recognition.
+</p>
+<p>
+Our goal is to bring competitive gameplay and a structured tier
+system together with player rankings, statistics, community events
+and a growing Minecraft community.
+</p>
+<p>
+We believe every player should have the opportunity to prove their
+skill through fair competition. Your progress should mean something,
+and your achievements should be worth remembering.
+</p>
+</section>
+
+<div class="values">
+<div class="value">
+<h3>COMPETITION</h3>
+<p>Encouraging players to challenge themselves and improve through meaningful matches.</p>
+</div>
+<div class="value">
+<h3>RECOGNITION</h3>
+<p>Giving players a way to showcase their achievements and competitive progress.</p>
+</div>
+<div class="value">
+<h3>COMMUNITY</h3>
+<p>Building a welcoming environment where players can connect and grow together.</p>
+</div>
+</div>
+
+<section class="vision">
+<h2>OUR VISION</h2>
+<p>
+To build a competitive Minecraft platform where skill earns recognition,
+competition stays fair and every achievement becomes part of your story.
+</p>
+</section>
+</main>
+
+<footer>
+<div class="container footer">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<span>MAKE YOUR NAME REMEMBER.</span>
+<span>© 2027 RankMC</span>
+</div>
+</footer>
+</body>
+</html>
