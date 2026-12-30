@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features | RankMC</title>
+<style>
+:root{--bg:#09090d;--panel:#13121a;--purple:#9855ff;--light:#bd94ff;--white:#f7f5fb;--muted:#9994a5;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{border-bottom:1px solid var(--border);background:#09090df5;position:sticky;top:0;z-index:5}
+.navbar{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--purple)}
+nav{display:flex;gap:22px}
+nav a{font-size:12px;font-weight:800;color:#c4bfce}
+nav a:hover,nav a.active{color:var(--light)}
+.discord{background:var(--purple);padding:10px 16px;border-radius:7px;font-size:12px;font-weight:900}
+.hero{text-align:center;padding:95px 0 65px}
+.label{color:var(--light);font-size:11px;font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(40px,6vw,65px);letter-spacing:-3px;margin-top:12px}
+h1 span{color:var(--purple)}
+.subtitle{color:var(--muted);margin-top:12px}
+main{padding-bottom:90px}
+.intro{text-align:center;max-width:650px;margin:0 auto 45px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:29px;transition:.2s}
+.card:hover{border-color:rgba(152,85,255,.5);transform:translateY(-3px)}
+.number{color:var(--purple);font-size:12px;font-weight:900;letter-spacing:2px}
+.card h2{font-size:21px;margin-top:12px}
+.card p{color:var(--muted);font-size:14px;margin-top:9px}
+.status{display:inline-block;margin-top:20px;padding:6px 10px;border-radius:5px;background:#241832;color:var(--light);font-size:10px;font-weight:900;letter-spacing:1px}
+.bottom{margin-top:40px;padding:35px;border:1px solid rgba(152,85,255,.25);border-radius:11px;background:linear-gradient(120deg,#191126,#111117)}
+.bottom h2{font-size:27px}
+.bottom p{color:var(--muted);margin-top:8px;max-width:650px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){nav{gap:11px}nav a{font-size:10px}}
+@media(max-width:700px){.navbar{flex-wrap:wrap;padding:13px 0}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}.grid{grid-template-columns:1fr}.hero{padding-top:65px}}
+</style>
+</head>
+<body>
+<header>
+<div class="container navbar">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="tier-list.html">TIER LIST</a>
+<a href="rankings.html">RANKINGS</a>
+<a class="active" href="features.html">FEATURES</a>
+<a href="community.html">COMMUNITY</a>
+<a href="about.html">ABOUT US</a>
+</nav>
+<a class="discord" href="community.html">DISCORD</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="container">
+<div class="label">WHAT MAKES RANKMC DIFFERENT</div>
+<h1>BUILT FOR <span>COMPETITION.</span></h1>
+<p class="subtitle">A closer look at the RankMC experience.</p>
+</div>
+</div>
+
+<main class="container">
+<p class="intro">
+RankMC brings competitive Minecraft PvP, player progression and community
+together in one platform. Explore the systems planned for our network.
+</p>
+
+<div class="grid">
+<div class="card">
+<div class="number">01 / COMPETITION</div>
+<h2>Kit-Based Tier System</h2>
+<p>Players can earn individual competitive tiers across different PvP kits through ranked evaluation and progression.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">02 / PROGRESSION</div>
+<h2>Ranked Matchmaking</h2>
+<p>Compete against other players, complete calibration matches and work your way through the competitive ranks.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">03 / STATISTICS</div>
+<h2>Player Statistics</h2>
+<p>Explore wins, losses, streaks, playtime, RP and individual kit performance.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">04 / RECOGNITION</div>
+<h2>Player Profiles</h2>
+<p>Discover player identities, competitive achievements, kit tiers and progression.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">05 / COMMUNITY</div>
+<h2>Events & Tournaments</h2>
+<p>Take part in community events and competitive tournaments with clear rules and fair participation.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">06 / FAIR PLAY</div>
+<h2>Competitive Integrity</h2>
+<p>Build a competitive environment around fair play, anti-cheat protection, reports and proper review.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">07 / PERSONALIZATION</div>
+<h2>Cosmetics & Customization</h2>
+<p>Explore planned cosmetic options that let players personalize their experience without gaining PvP advantages.</p>
+<span class="status">PLANNED</span>
+</div>
+
+<div class="card">
+<div class="number">08 / NETWORK</div>
+<h2>Multiple Game Modes</h2>
+<p>Discover the planned RankMC network experience, including competitive PvP and additional game modes.</p>
+<span class="status">PLANNED</span>
+</div>
+</div>
+
+<div class="bottom">
+<h2>MORE THAN JUST A GAME.</h2>
+<p>Every match is an opportunity to improve. Every achievement is a part of your reputation. Welcome to RankMC.</p>
+</div>
+</main>
+
+<footer>
+<div class="container footer">
+<a class="logo" href="index.html">RANK<span>MC</span></a>
+<span>MAKE YOUR NAME REMEMBER.</span>
+<span>© 2027 RankMC</span>
+</div>
+</footer>
+</body>
+</html>
